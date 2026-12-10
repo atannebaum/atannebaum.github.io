@@ -341,3 +341,6 @@ strong.cb-em{font-weight:700}
 /* The case study sits in its own card at the top of "Things I've built", so it reads as a separate project */
 .projects .case{border:1.5px solid var(--ink);border-radius:var(--radius-lg);background:var(--surface-card);box-shadow:var(--shadow-rest);padding:clamp(18px,3vw,26px);margin-bottom:20px}
 .case__links{margin:14px 0 0}
+/* Other projects: a labeled group below the case study, one full-width card per row */
+.projects__more{margin-top:36px}
+.projects .projects__grid{grid-template-columns:1fr}
