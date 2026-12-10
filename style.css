@@ -232,6 +232,7 @@ strong.cb-em{font-weight:700}
 .case__insights li{position:relative;padding-left:20px;font-size:15px;line-height:1.55;color:var(--body)}
 .case__insights li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;background:var(--accent);border:1.5px solid var(--ink);transform:rotate(45deg)}
 .case__insights strong{color:var(--ink);font-weight:600}
+.step__text + .case__insights,.case__insights + .step__text{margin-top:12px}
 @media (min-width:700px){
   .case__steps{grid-template-columns:1fr 1fr}
   .step:nth-child(n+3){grid-column:1/-1}
@@ -321,3 +322,22 @@ strong.cb-em{font-weight:700}
 .fold:not([open]) .fold__summary .section__head::after{content:"+"}
 .fold__summary:hover .section__head{color:var(--accent)}
 .fold:not([open]) .section__head{margin-bottom:0}
+
+/* ===================== featured project (The Vault) ===================== */
+/* The featured card always takes a full row; the regular cards sit below it */
+.project--featured{grid-column:1/-1}
+.project--featured .project__open{background:var(--pink-soft);padding:20px 22px}
+.project--featured .project__name{font-size:clamp(22px,3vw,28px)}
+.project--featured .project__line{font-size:15px;max-width:72ch}
+.project__pills{display:flex;flex-wrap:wrap;gap:8px}
+.project__award{padding:4px 11px;border:1.5px solid var(--ink);border-radius:var(--radius-pill);background:var(--accent);color:var(--on-accent);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.project__links{display:flex;flex-wrap:wrap;gap:10px}
+.project__link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:var(--radius-sm);background:var(--surface-card);box-shadow:var(--shadow-rest);font-size:14px;font-weight:600;color:var(--ink);transition:transform var(--dur-interaction) var(--ease-physical),box-shadow var(--dur-interaction) var(--ease-physical)}
+.project__link:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lift);color:var(--ink)}
+.project__link:active{transform:translate(2px,2px);box-shadow:var(--shadow-flat)}
+/* Two regular cards under the featured one: show them side by side, two to a row */
+@media (min-width:700px){.projects__grid{grid-template-columns:1fr 1fr}}
+
+/* The case study sits in its own card at the top of "Things I've built", so it reads as a separate project */
+.projects .case{border:1.5px solid var(--ink);border-radius:var(--radius-lg);background:var(--surface-card);box-shadow:var(--shadow-rest);padding:clamp(18px,3vw,26px);margin-bottom:20px}
+.case__links{margin:14px 0 0}
